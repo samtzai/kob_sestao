@@ -20,6 +20,7 @@
 \RequirePackage{microtype}
 \RequirePackage[a5paper,twoside,top=18mm,bottom=20mm,inner=20mm,outer=15mm,headheight=14pt,headsep=7mm,footskip=9mm]{geometry}
 \RequirePackage{graphicx}
+\RequirePackage{wrapfig}
 \RequirePackage[table,dvipsnames]{xcolor}
 \RequirePackage{array,tabularx,booktabs,multirow}
 \RequirePackage{enumitem}
@@ -278,6 +279,19 @@
   boxed title style={sharp corners,boxrule=0pt,colback=Acero,top=0.6mm,bottom=0.4mm,left=3mm,right=3mm},
   title={\MakeUppercase{#1}\quad{\sffamily\bfseries\scriptsize\textcolor{Mostaza}{\MakeUppercase{#2}}}},fonttitle=\displayfont\large\addfontfeature{LetterSpace=3},
   top=4.4mm,fontupper=\sffamily\normalsize}
+% Retrato dentro de una FichaPNJ (recuadro a la derecha con marco de tinta)
+\newcommand{\KOBretrato}[2][8]{%
+  \begin{wrapfigure}[#1]{r}{25mm}\vspace{-3mm}%
+  \tikz\node[inner sep=0pt,draw=Tinta,line width=1pt]{\includegraphics[width=24mm]{#2}};%
+  \end{wrapfigure}}
+% Cabecera de ficha A4 con retrato a la izquierda: imagen, título, subtítulo, derecha
+\newcommand{\fichaheadR}[4]{%
+  \noindent\begin{tikzpicture}
+    \node[anchor=north west,inner sep=0pt,draw=Tinta,line width=1.2pt] (r) at (0,0) {\includegraphics[height=27mm]{#1}};
+    \node[anchor=north west,inner sep=0pt,text width=0.56\linewidth,align=left] at ([xshift=4mm,yshift=-1mm]r.north east)
+      {{\displayfont\fontsize{26}{27}\selectfont\textcolor{Tinta}{#2}}\par\vspace{0.5mm}{\comicfont\large\textcolor{Oxido}{#3}}};
+    \node[anchor=north east,fill=Mostaza,draw=Tinta,line width=1.2pt,inner sep=2mm,rotate=2,font=\displayfont\small,text=Tinta,align=center] at (\linewidth,-1mm) {#4};
+  \end{tikzpicture}\par\vspace{1mm}{\color{Tinta}\rule{\linewidth}{1.6pt}}\par\vspace{2mm}}
 \newcommand{\campo}[2]{\par\noindent{\sffamily\bfseries\textcolor{Oxido}{\MakeUppercase{#1}}}\enspace #2\par}
 \newcommand{\voz}[1]{\campo{Voz y gesto}{#1}}
 \newcommand{\frase}[1]{\par\noindent\enspace{\handfont\Large\textcolor{Acero}{«#1»}}\par}
@@ -302,6 +316,22 @@
       \clip (current page.south west) rectangle (current page.north east);
       \node[anchor=center,inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{#1}};
     \end{scope}
+  \end{tikzpicture}\clearpage}
+% Portada con rótulo: imagen, título, subtítulo, línea inferior
+\newsavebox{\KOBtitbox}\newsavebox{\KOBtagbox}
+\newcommand{\KOBcoverpageT}[4]{%
+  \thispagestyle{empty}\null
+  \savebox{\KOBtitbox}{\begin{tabular}{@{}c@{}}{\displayfont\fontsize{38}{37}\selectfont\color{Tinta}\begin{tabular}{@{}c@{}}#2\end{tabular}}\\[1.5mm]{\displayfont\fontsize{17}{18}\selectfont\addfontfeature{LetterSpace=8}\textcolor{Oxido}{#3}}\end{tabular}}%
+  \savebox{\KOBtagbox}{\comicfont\large\textcolor{Tinta}{#4}}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      \node[anchor=center,inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{#1}};
+    \end{scope}
+    \node[anchor=north,fill=Papel,draw=Tinta,line width=1.8pt,inner xsep=5mm,inner ysep=3mm,rotate=-1.5]
+      (t) at ([yshift=-12mm]current page.north) {\usebox{\KOBtitbox}};
+    \node[anchor=north,fill=Mostaza,draw=Tinta,line width=1.2pt,inner sep=1.6mm,rotate=2]
+      at ([yshift=1mm]t.south) {\usebox{\KOBtagbox}};
   \end{tikzpicture}\clearpage}
 \newcommand{\KOBbackcover}[2]{% imagen, texto
   \thispagestyle{empty}\null
