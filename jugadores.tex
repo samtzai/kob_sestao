@@ -1,0 +1,25 @@
+\documentclass[10pt,a5paper,twoside,openany]{book}
+
+\usepackage[jugadores]{kob_sestao}
+
+\graphicspath{{./images/}}
+
+\begin{document}
+
+\frontmatter
+\input{chapters/00_portada}
+\tableofcontents
+\clearpage
+
+\mainmatter
+\input{chapters/01_introduccion}
+\input{chapters/02_sestao_1992}
+\input{chapters/03_motor_kob}
+\input{chapters/04_pregenerados}
+
+\clearpage
+\KOBbackcover{08_backcover.jpg}{%
+  {\displayfont\Large\textcolor{Oxido}{DOSSIER DE JUGADORES}}\par\vspace{1.5mm}
+  Todo lo que necesitas para jugar \emph{Entre barcos y acero}, sin spoilers: el pueblo, las reglas y seis personajes listos para salir en bici. Si vas a ser el Director, necesitas el manual completo.}
+
+\end{document}

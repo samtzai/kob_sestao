@@ -1,188 +1,344 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{kob_sestao}[2026/10/13 Estilo Kids on Bikes Sestao 1992 (XeLaTeX)]
+\ProvidesPackage{kob_sestao}[2026/11/29 Entre barcos y acero -- estilo «tebeo de aventuras» (XeLaTeX)]
+% Tema propio de «Entre barcos y acero · Sestao 1992».
+% Identidad: álbum de cómic de los 90 + cartelería industrial de la Margen Izquierda.
+% Opciones:  imprimir  -> sin papel de color ni bandas oscuras (ahorra tinta)
+%            jugadores -> versión sin spoilers (la usan los capítulos con \ifKOBjugadores)
 
 \RequirePackage{iftex}
 \RequireXeTeX
+\newif\ifKOBimprimir \KOBimprimirfalse
+\newif\ifKOBjugadores \KOBjugadoresfalse
+\DeclareOption{imprimir}{\KOBimprimirtrue}
+\DeclareOption{jugadores}{\KOBjugadorestrue}
+\ProcessOptions\relax
 
 % --- Base ---------------------------------------------------------------
 \RequirePackage{fontspec}
 \RequirePackage{amssymb}
-\RequirePackage[spanish]{babel}
+\RequirePackage[spanish,es-noindentfirst,es-nosectiondot,es-noshorthands]{babel}
 \RequirePackage{microtype}
-\RequirePackage[a5paper,top=20mm,bottom=20mm,left=17mm,right=17mm,headheight=18pt]{geometry}
+\RequirePackage[a5paper,twoside,top=18mm,bottom=20mm,inner=20mm,outer=15mm,headheight=14pt,headsep=7mm,footskip=9mm]{geometry}
 \RequirePackage{graphicx}
-\RequirePackage[table]{xcolor}
-\RequirePackage{array}
-\RequirePackage{tabularx}
-\RequirePackage{booktabs}
+\RequirePackage[table,dvipsnames]{xcolor}
+\RequirePackage{array,tabularx,booktabs,multirow}
 \RequirePackage{enumitem}
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{multicol}
+\RequirePackage{ragged2e}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,shadows,positioning}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
+\RequirePackage[titles]{tocloft}
 
-% --- Fuentes (TeX Gyre, incluidas en TeX Live) ---------------------------
-\setmainfont{TeX Gyre Pagella}[Numbers=OldStyle]
-\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
-\newfontfamily\industrialfont{TeX Gyre Adventor}[Scale=MatchUppercase]
-\newfontfamily\terminalfont{TeX Gyre Cursor}[Scale=MatchLowercase]
+% --- Paleta «tebeo» ------------------------------------------------------
+\definecolor{Papel}{HTML}{F4EBD6}
+\definecolor{PapelOsc}{HTML}{E6D8B6}
+\definecolor{Tinta}{HTML}{1F1B18}
+\definecolor{Oxido}{HTML}{B3441A}
+\definecolor{Acero}{HTML}{2C586F}
+\definecolor{Mostaza}{HTML}{E9B33A}
+\definecolor{Eter}{HTML}{1E9E7C}
+\definecolor{Ria}{HTML}{6E8B8E}
+\definecolor{TintaSuave}{HTML}{5A524B}
+\colorlet{BoxAcero}{Acero!10!white}
+\colorlet{BoxOxido}{Oxido!10!white}
+\colorlet{FondoAcero}{Acero!11!white}
+\colorlet{FondoOxido}{Oxido!10!Papel}
+\colorlet{FondoEter}{Eter!12!white}
+\colorlet{FondoMostaza}{Mostaza!28!Papel}
+\colorlet{FondoPapel}{Papel!70!white}
 
-% --- Paleta Sestao 1992 -------------------------------------------------
-\definecolor{OxidoSestao}{HTML}{B84A1E}
-\definecolor{AceroNervion}{HTML}{1B4965}
-\definecolor{EterAlien}{HTML}{009B77}
-\definecolor{CarbonSestao}{HTML}{20252B}
-\definecolor{OcreRetro}{HTML}{C49E35}
-\colorlet{SteelLight}{CarbonSestao!12!white}
-\definecolor{BoxRust}{HTML}{F8E9E2}
-\definecolor{BoxBlue}{HTML}{E2F1F6}
-\definecolor{BoxGreen}{HTML}{E2F5F0}
-\definecolor{BoxGold}{HTML}{F8F1DC}
-\definecolor{BoxGray}{HTML}{ECEFF1}
+% --- Tipografía (todas OFL / Apache, incluidas en fonts/) ------------------
+\defaultfontfeatures{Path=fonts/}
+\setmainfont{Alegreya-Regular.ttf}[BoldFont=Alegreya-Bold.ttf,ItalicFont=Alegreya-Italic.ttf,BoldItalicFont=Alegreya-BoldItalic.ttf]
+\setsansfont{AlegreyaSans-Regular.ttf}[BoldFont=AlegreyaSans-Bold.ttf,ItalicFont=AlegreyaSans-Italic.ttf,BoldItalicFont=AlegreyaSans-BoldItalic.ttf]
+\newfontfamily\displayfont{Anton-Regular.ttf}
+\newfontfamily\comicfont{Bangers-Regular.ttf}
+\newfontfamily\typefont{SpecialElite-Regular.ttf}
+\newfontfamily\handfont{Caveat-SemiBold.ttf}
+\newfontfamily\sansmedium{AlegreyaSans-Medium.ttf}
 
-\RequirePackage[hidelinks,unicode,pdfauthor={Samtzai},pdftitle={Entre barcos y acero: Sestao 1992 (Kids on Bikes)}]{hyperref}
+\RequirePackage[hidelinks,unicode,pdfauthor={Samtzai},pdftitle={Entre barcos y acero: Sestao 1992 (Kids on Bikes)},pdfsubject={Aventura no oficial para Kids on Bikes}]{hyperref}
 
-% --- Idioma y formatos --------------------------------------------------
-\renewcommand{\contentsname}{Índice de contenidos}
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
 \renewcommand{\chaptername}{Capítulo}
 \renewcommand{\partname}{Parte}
 \renewcommand{\figurename}{Figura}
 
 \emergencystretch=2em
-
-\color{CarbonSestao}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em plus 0.2em minus 0.1em}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\linespread{1.04}
 \setcounter{tocdepth}{1}
+\setlength{\columnsep}{7mm}
+\setlist{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{label={\raisebox{0.25ex}{\textcolor{Oxido}{\rule{1.1mm}{1.1mm}}}}}
+\setlist[enumerate]{label={\textcolor{Oxido}{\sffamily\bfseries\arabic*.}}}
+\color{Tinta}
+\ifKOBimprimir\else\AtBeginDocument{\pagecolor{Papel}}\fi
 
-\setlist{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=0pt}
+% --- Marcas del texto ------------------------------------------------------
+\newcommand{\lead}[1]{\textsf{\bfseries\textcolor{Oxido}{#1}}}
+\newcommand{\cine}[1]{\textsf{\bfseries\textcolor{Acero}{\MakeUppercase{#1}}}}
+\newcommand{\dire}[1]{\textsf{\bfseries\textcolor{Acero}{#1}}}
+\newcommand{\nota}[1]{{\handfont\large\textcolor{Oxido}{#1}}}
+\newcommand{\codigo}[1]{{\typefont\small #1}}
+\newcommand{\dado}[1]{\mbox{\textsf{\bfseries\small\colorbox{Acero}{\strut\textcolor{white}{~#1~}}}}}
+\newcommand{\etiqueta}[1]{\mbox{\textsf{\bfseries\scriptsize\colorbox{Mostaza}{\strut\textcolor{Tinta}{~\MakeUppercase{#1}~}}}}}
+\newcommand{\escena}{\textsf{\bfseries\textcolor{Oxido}{Escena}}}
+\newcommand{\stinger}[1]{{\comicfont\textcolor{Oxido}{#1}}}
 
-% --- Titulares ----------------------------------------------------------
-\titleformat{\chapter}[display]
-  {\raggedright\normalfont}
-  {\industrialfont\bfseries\small\color{AceroNervion}SESTAO 1992 // \MakeUppercase{\chaptername}~\thechapter}
-  {4pt}
-  {\industrialfont\bfseries\LARGE\color{CarbonSestao}}
-  [\vspace{4pt}{\color{OxidoSestao}\titlerule[1.2pt]}]
-\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+% --- Rueda de bici (número de página) ----------------------------------------
+\newcommand{\KOBwheel}[1]{%
+  \begin{tikzpicture}[baseline=(n.base)]
+    \draw[Tinta,line width=0.7pt,fill=Mostaza] (0,0) circle (3.9mm);
+    \foreach \a in {0,30,...,330} {\draw[Tinta!55,line width=0.25pt] (0,0) -- (\a:3.9mm);}
+    \draw[Tinta,line width=0.5pt,fill=Papel] (0,0) circle (2.9mm);
+    \node[font=\displayfont\small,text=Tinta,inner sep=0pt] (n) at (0,0.1mm) {#1};
+  \end{tikzpicture}}
 
-\titleformat{\section}{\industrialfont\bfseries\large\color{OxidoSestao}\raggedright}{\thesection}{0.6em}{}
-\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1ex plus .2ex}
-\titleformat{\subsection}{\industrialfont\bfseries\normalsize\color{AceroNervion}\raggedright}{\thesubsection}{0.6em}{}
-\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex minus .2ex}{.6ex plus .1ex}
-\titleformat{\subsubsection}{\industrialfont\bfseries\small\color{OcreRetro}\raggedright}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\subsubsection}{0pt}{1.4ex plus .3ex minus .2ex}{.4ex}
-
-\makeatletter
-\def\@part[#1]#2{%
-  \ifnum \c@secnumdepth >-2\relax
-    \refstepcounter{part}%
-    \addcontentsline{toc}{part}{\thepart\hspace{1em}#1}%
-  \else
-    \addcontentsline{toc}{part}{#1}%
-  \fi
-  {\parindent\z@ \centering \interlinepenalty\@M \normalfont
-   \vspace*{\fill}%
-   {\industrialfont\bfseries\large\color{OxidoSestao}\MakeUppercase{\partname}~\thepart\par}%
-   \vskip 12\p@
-   {\industrialfont\bfseries\Huge\color{CarbonSestao}#2\par}%
-   \vspace*{\fill}\par}%
-  \@endpart}
-\makeatother
-
-% --- Cabeceras ----------------------------------------------------------
+% --- Cabeceras ---------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\fancyhead[L]{\industrialfont\bfseries\scriptsize\color{AceroNervion}ENTRE BARCOS Y ACERO // SESTAO 1992}
-\fancyhead[R]{\terminalfont\scriptsize\color{OxidoSestao}KIDS ON BIKES}
-\fancyfoot[L]{\industrialfont\scriptsize\color{CarbonSestao}KOB // AVENTURA DE CAMPAÑA}
-\fancyfoot[R]{\industrialfont\bfseries\small\color{AceroNervion}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{AceroNervion}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[LE]{\KOBwheel{\thepage}\hspace{2mm}{\displayfont\scriptsize\textcolor{Acero}{\addfontfeature{LetterSpace=6}ENTRE BARCOS Y ACERO}}}
+\fancyhead[RO]{{\displayfont\scriptsize\textcolor{Oxido}{\addfontfeature{LetterSpace=6}\MakeUppercase{\leftmark}}}\hspace{2mm}\KOBwheel{\thepage}}
+\fancyhead[RE]{{\sffamily\scriptsize\textcolor{TintaSuave}{SESTAO 1992}}}
+\fancyhead[LO]{{\sffamily\scriptsize\textcolor{TintaSuave}{KIDS ON BIKES}}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\KOBwheel{\thepage}}}
+\fancypagestyle{vacia}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
 
-\fancypagestyle{plain}{%
-  \fancyhf{}
-  \fancyfoot[R]{\industrialfont\bfseries\small\color{AceroNervion}\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-}
+% --- Imagen recortada en banda --------------------------------------------------
+% \KOBband{imagen}{alto}{desplazamiento vertical (0..1, 0.5 = centro)}
+\newcommand{\KOBband}[3]{%
+  \begin{tikzpicture}
+    \clip (0,0) rectangle (\linewidth,#2);
+    \node[anchor=center,inner sep=0pt] at (0.5\linewidth,{#2*#3 + (1-#3)*0}) {\includegraphics[width=\linewidth]{#1}};
+  \end{tikzpicture}}
+\newcommand{\KOBbandframed}[3]{%
+  \begin{tikzpicture}
+    \begin{scope}
+    \clip (0,0) rectangle (\linewidth,#2);
+    \node[anchor=center,inner sep=0pt] at (0.5\linewidth,{0.5*#2 + (0.5-#3)*#2*2}) {\includegraphics[width=\linewidth]{#1}};
+    \end{scope}
+    \draw[Tinta,line width=1.6pt] (0,0) rectangle (\linewidth,#2);
+  \end{tikzpicture}}
 
-% --- Cajas tcolorbox ----------------------------------------------------
-\newtcolorbox{CajaSecreto}{
-  breakable,
-  enhanced,
-  colback=BoxRust,
-  colframe=OxidoSestao,
-  arc=1mm,
-  boxrule=0.8pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\industrialfont\bfseries\small\color{OxidoSestao},
-  title={SECRETO DEL DIRECTOR DE JUEGO // SOLO OJOS DEL MASTER},
-  before skip=8pt, after skip=8pt
-}
+% --- Capítulos -------------------------------------------------------------------
+\newcommand{\KOBartcur}{}
+\newcommand{\chapterart}[3]{\gdef\KOBartcur{#1}\gdef\KOBartaltcur{#2}\gdef\KOBartposcur{#3}}
+\chapterart{}{34mm}{0.5}
+\newcommand{\KOBchapnum}{\ifnum\value{chapter}<10 0\fi\thechapter}
+\newcommand{\KOBchaphead}[2]{% #1 num, #2 título
+  \par\vspace{-2mm}\noindent
+  \begin{tikzpicture}
+    \ifdefempty{\KOBartcur}{%
+      \fill[Acero] (0,0) rectangle (\linewidth,30mm);
+      \foreach \x in {0,6,...,120} {\draw[Acero!70!black,line width=0.3pt] (\x mm,0) -- (\x mm+30mm,30mm);}
+      \draw[Tinta,line width=1.6pt] (0,0) rectangle (\linewidth,30mm);
+    }{%
+      \begin{scope}
+        \clip (0,0) rectangle (\linewidth,\KOBartaltcur);
+        \node[anchor=center,inner sep=0pt] at (0.5\linewidth,{0.5*\KOBartaltcur + (0.5-\KOBartposcur)*\KOBartaltcur*2}) {\includegraphics[width=\linewidth]{\KOBartcur}};
+      \end{scope}
+      \draw[Tinta,line width=1.6pt] (0,0) rectangle (\linewidth,\KOBartaltcur);
+    }
+    % pegatina con el número
+    \node[anchor=south west,inner sep=2.5mm,fill=Mostaza,draw=Tinta,line width=1.4pt,rotate=-3,
+          font=\displayfont\fontsize{30}{30}\selectfont,text=Tinta] (num) at (3mm,-5mm) {#1};
+  \end{tikzpicture}\par\nobreak\vspace{3.2mm}%
+  {\raggedright\displayfont\fontsize{25}{26}\selectfont\textcolor{Tinta}{\MakeUppercase{#2}}\par}%
+  \vspace{1.2mm}{\color{Oxido}\rule{22mm}{2.2pt}}\par\vspace{4mm}\nobreak
+  \chapterart{}{34mm}{0.5}}
+\titleformat{\chapter}[block]{\normalfont}{}{0pt}{\KOBchaphead{\KOBchapnum}}
+\newcommand{\KOBchapheadstar}[1]{\par\vspace{4mm}{\raggedright\displayfont\fontsize{25}{26}\selectfont\textcolor{Tinta}{\MakeUppercase{#1}}\par}\vspace{1.2mm}{\color{Oxido}\rule{22mm}{2.2pt}}\par\vspace{4mm}\nobreak}
+\titleformat{name=\chapter,numberless}[block]{\normalfont}{}{0pt}{\KOBchapheadstar}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
 
-\newtcolorbox{CajaRegla}[1]{
-  breakable,
-  enhanced,
-  colback=BoxBlue,
-  colframe=AceroNervion,
-  arc=1mm,
-  boxrule=0.8pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\industrialfont\bfseries\small\color{AceroNervion},
-  title={REGLA KIDS ON BIKES // #1},
-  before skip=8pt, after skip=8pt
-}
+\newcommand{\KOBsecrule}{\par\vspace{-1.4mm}{\color{Mostaza}\rule{14mm}{2.4pt}}\par}
+\newcommand{\KOBsechead}[1]{\needspace{4\baselineskip}{\displayfont\Large\textcolor{Acero}{\MakeUppercase{#1}}}}
+\newcommand{\KOBsubhead}[1]{\needspace{3\baselineskip}{\sffamily\bfseries\large\textcolor{Oxido}{#1}}}
+\newcommand{\KOBsubsubhead}[1]{{\sffamily\bfseries\textcolor{Acero}{#1}.\ }}
+\titleformat{\section}[block]{\normalfont}{}{0pt}{\KOBsechead}[\KOBsecrule]
+\titlespacing*{\section}{0pt}{3.2ex plus .6ex minus .3ex}{1.2ex plus .2ex}
+\titleformat{\subsection}[block]{\normalfont}{}{0pt}{\KOBsubhead}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex minus .2ex}{.5ex}
+\titleformat{\subsubsection}[runin]{\normalfont}{}{0pt}{\KOBsubsubhead}
+\titlespacing*{\subsubsection}{0pt}{1.2ex}{0pt}
 
-\newtcolorbox{CajaEter}[1]{
-  breakable,
-  enhanced,
-  colback=BoxGreen,
-  colframe=EterAlien,
-  arc=1mm,
-  boxrule=0.8pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\industrialfont\bfseries\small\color{EterAlien},
-  title={ANOMALÍA DEL ÉTER // #1},
-  before skip=8pt, after skip=8pt
-}
+% --- Portadilla de parte (a página completa) ---------------------------------------
+\newcommand{\partart}[1]{\gdef\KOBpartartcur{#1}}
+\partart{}
+\makeatletter
+\renewcommand\part{\clearpage\thispagestyle{vacia}\secdef\KOB@part\KOB@spart}
+\def\KOB@part[#1]#2{%
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\thepart.\hspace{0.8em}#1}%
+  \KOB@partpage{\thepart}{#2}}
+\def\KOB@spart#1{\KOB@partpage{}{#1}}
+\def\KOB@partpage#1#2{%
+  \null
+  \begin{tikzpicture}[remember picture,overlay]
+    \ifdefempty{\KOBpartartcur}{%
+      \fill[Acero] (current page.south west) rectangle (current page.north east);
+    }{%
+      \begin{scope}
+        \clip (current page.south west) rectangle (current page.north east);
+        \node[anchor=center,inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{\KOBpartartcur}};
+      \end{scope}
+    }
+    \ifKOBimprimir\else
+      \fill[Tinta,opacity=0.38] (current page.south west) rectangle (current page.north east);
+    \fi
+    \node[anchor=center,fill=Mostaza,draw=Tinta,line width=2pt,inner xsep=7mm,inner ysep=5mm,
+          rotate=-2,align=center,text width=0.72\paperwidth] (b) at ([yshift=-8mm]current page.center)
+      {\ifx\relax#1\relax\else{\comicfont\fontsize{18}{20}\selectfont\textcolor{Oxido}{PARTE #1}}\par\vspace{2mm}\fi
+       {\displayfont\fontsize{29}{31}\selectfont\textcolor{Tinta}{\MakeUppercase{#2}}}};
+  \end{tikzpicture}%
+  \par\clearpage}
+\makeatother
 
-\newtcolorbox{CajaCinematica}[1]{
-  breakable,
-  enhanced,
-  colback=BoxGold,
-  colframe=OcreRetro,
-  arc=1mm,
-  boxrule=0.8pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\industrialfont\bfseries\small\color{OcreRetro},
-  title={GUION CINEMÁTICO // #1},
-  before skip=8pt, after skip=8pt
-}
+% --- Índice ----------------------------------------------------------------------------
+\renewcommand{\cftpartfont}{\displayfont\large\color{Oxido}}
+\renewcommand{\cftpartpagefont}{\displayfont\large\color{Oxido}}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftbeforepartskip}{1.4em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{Tinta}}
+\renewcommand{\cftchappagefont}{\sffamily\bfseries\color{Acero}}
+\renewcommand{\cftbeforechapskip}{0.45em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{2.5}
+\setlength{\cftchapindent}{0em}\setlength{\cftchapnumwidth}{1.8em}
+\renewcommand{\cfttoctitlefont}{\displayfont\fontsize{25}{26}\selectfont\color{Tinta}\MakeUppercase}
+\setlength{\cftaftertoctitleskip}{3mm}\setlength{\cftbeforetoctitleskip}{0pt}
+\renewcommand{\cftsecfont}{\sffamily\small}\renewcommand{\cftsecpagefont}{\sffamily\small}\renewcommand{\cftbeforesecskip}{0pt}
+\setlength{\cftsecindent}{1.8em}\setlength{\cftsecnumwidth}{0em}\renewcommand{\cftsecaftersnum}{}
 
-\newtcolorbox{CajaDossier}[1]{
-  breakable,
-  enhanced,
-  colback=BoxGray,
-  colframe=CarbonSestao,
-  arc=1mm,
-  boxrule=0.8pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\terminalfont\bfseries\small\color{CarbonSestao},
-  title={ARCHIVO MUNICIPAL SESTAO // #1},
-  before skip=8pt, after skip=8pt
-}
-
-% --- Macros de estilo ---------------------------------------------------
-\newcommand{\lead}[1]{\textbf{\textcolor{OxidoSestao}{#1}}}
-\newcommand{\dado}[1]{\textbf{\colorbox{AceroNervion}{\textcolor{white}{\textsf{\small #1}}}}}
-\newcommand{\etiqueta}[1]{\textbf{\colorbox{SteelLight}{\textcolor{CarbonSestao}{\scriptsize\textsf{#1}}}}}
-\newcommand{\cine}[1]{\textbf{\textcolor{OcreRetro}{#1}}}
-
+% --- Figuras -------------------------------------------------------------------------------
 \newcommand{\kobfigure}[2]{%
-  \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{#1}
-    \caption{#2}
-  \end{figure}
-}
+  \par\Needspace{62mm}\vspace{2mm}\begin{center}
+    \begin{tikzpicture}
+      \node[inner sep=0pt,draw=Tinta,line width=1.6pt] {\includegraphics[width=\linewidth]{#1}};
+    \end{tikzpicture}\\[1.2mm]
+    {\handfont\large\textcolor{TintaSuave}{#2}}
+  \end{center}\vspace{1mm}}
+
+% --- Cajas ----------------------------------------------------------------------------------
+\tcbset{kob/.style={enhanced,breakable,sharp corners,boxrule=1.1pt,colframe=Tinta,
+  left=3.2mm,right=3.2mm,top=2.4mm,bottom=2.4mm,before skip=7pt,after skip=8pt,
+  fonttitle=\displayfont\small\addfontfeature{LetterSpace=4},coltitle=Tinta,
+  attach boxed title to top left={xshift=4mm,yshift=-2.7mm},
+  boxed title style={sharp corners,boxrule=1pt,colframe=Tinta,top=0.7mm,bottom=0.5mm,left=2mm,right=2mm},
+  before upper={\parskip=0.35em\relax}}}
+
+% Lectura en voz alta: una cartela de tebeo
+\newtcolorbox{LecturaVozAlta}[1][EN VOZ ALTA]{kob,colback=FondoMostaza,colbacktitle=Mostaza,title={#1},
+  fontupper=\itshape,top=3.4mm,
+  borderline={0.5pt}{0.9mm}{Tinta!60}}
+
+% Regla
+\newtcolorbox{CajaRegla}[1]{kob,colback=FondoAcero,colbacktitle=Acero,coltitle=white,title={REGLA · \MakeUppercase{#1}},
+  fontupper=\sffamily\normalsize,top=3.4mm}
+
+% Secreto del Director
+\newtcolorbox{CajaSecreto}[1][SOLO PARA EL DIRECTOR]{kob,colback=FondoOxido,colframe=Oxido,colbacktitle=Oxido,coltitle=white,title={#1},top=3.4mm}
+
+% Éter
+\newtcolorbox{CajaEter}[1]{kob,colback=FondoEter,colframe=Tinta,colbacktitle=Eter,coltitle=white,title={ÉTER · \MakeUppercase{#1}},top=3.4mm,
+  fontupper=\sffamily\normalsize}
+
+% Dilema
+\newtcolorbox{Dilema}[1][DILEMA]{kob,colback=white,colframe=Oxido,boxrule=1.6pt,colbacktitle=Oxido,coltitle=white,title={#1},top=3.4mm}
+
+% Tiradas y guía de escena
+\newtcolorbox{CajaTiradas}[1][TIRADAS Y CONSECUENCIAS]{kob,colback=FondoPapel,colbacktitle=Ria,coltitle=white,title={#1},top=3.4mm,
+  fontupper=\sffamily\normalsize}
+
+% Cinemática (teaser opcional)
+\newtcolorbox{CajaCinematica}[1]{kob,colback=FondoPapel,colbacktitle=Mostaza,title={FOTOGRAMA · \MakeUppercase{#1}},top=3.4mm}
+
+% Documento mecanografiado (para repartir a la mesa)
+\newtcolorbox{Documento}[1]{enhanced,breakable,sharp corners,boxrule=0.6pt,colframe=TintaSuave,colback=white,
+  left=4mm,right=4mm,top=3mm,bottom=3mm,before skip=7pt,after skip=8pt,
+  fonttitle=\typefont\small,coltitle=Tinta,attach boxed title to top left={xshift=4mm,yshift=-2.6mm},
+  boxed title style={sharp corners,boxrule=0.6pt,colframe=TintaSuave,colback=PapelOsc,top=0.4mm,bottom=0.4mm},
+  title={#1},fontupper=\typefont\small,top=3.4mm}
+
+% Ficha de PNJ / pregenerado: título grande + campos
+\newtcolorbox{FichaPNJ}[2]{kob,unbreakable,colback=white,colbacktitle=Acero,coltitle=white,
+  attach boxed title to top left={xshift=0mm,yshift=-2.7mm},
+  boxed title style={sharp corners,boxrule=0pt,colback=Acero,top=0.6mm,bottom=0.4mm,left=3mm,right=3mm},
+  title={\MakeUppercase{#1}\quad{\sffamily\bfseries\scriptsize\textcolor{Mostaza}{\MakeUppercase{#2}}}},fonttitle=\displayfont\large\addfontfeature{LetterSpace=3},
+  top=4.4mm,fontupper=\sffamily\normalsize}
+\newcommand{\campo}[2]{\par\noindent{\sffamily\bfseries\textcolor{Oxido}{\MakeUppercase{#1}}}\enspace #2\par}
+\newcommand{\voz}[1]{\campo{Voz y gesto}{#1}}
+\newcommand{\frase}[1]{\par\noindent\enspace{\handfont\Large\textcolor{Acero}{«#1»}}\par}
+
+% Barra de etiquetas
+\newcommand{\banda}[1]{\par\vspace{1mm}\noindent\colorbox{Tinta}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\displayfont\small\addfontfeature{LetterSpace=4}\textcolor{Mostaza}{\MakeUppercase{#1}}}}\par\vspace{1mm}}
+
+% Tablas
+\newcommand{\thc}[1]{\textcolor{white}{\sffamily\bfseries\small #1}}
+\newcommand{\tabstyle}{\sffamily\small\renewcommand{\arraystretch}{1.2}\rowcolors{2}{FondoPapel}{PapelOsc!45}}
+\arrayrulecolor{Tinta}
+
+% Cartela para la ficha técnica
+\newcommand{\fichatecnica}[1]{\begin{tcolorbox}[enhanced,sharp corners,boxrule=1.1pt,colframe=Tinta,colback=white,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  borderline={0.5pt}{0.9mm}{Tinta!60},fontupper=\sffamily\small]#1\end{tcolorbox}}
+
+% --- Portada ----------------------------------------------------------------------------------
+\newcommand{\KOBcoverpage}[1]{%
+  \thispagestyle{empty}\null
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      \node[anchor=center,inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{#1}};
+    \end{scope}
+  \end{tikzpicture}\clearpage}
+\newcommand{\KOBbackcover}[2]{% imagen, texto
+  \thispagestyle{empty}\null
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      \node[anchor=center,inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{#1}};
+    \end{scope}
+    \node[anchor=south,fill=Papel,draw=Tinta,line width=1.6pt,inner sep=4mm,text width=0.78\paperwidth,align=left,font=\sffamily\small]
+      at ([yshift=14mm]current page.south) {#2};
+  \end{tikzpicture}\clearpage}
+
+% --- Fichas (A4, se usan desde ficha_*.tex) ----------------------------------------------------
+\newcommand{\KOBsheetmode}{\linespread{1}\selectfont\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\hueco}[2][\linewidth]{%
+  \begin{minipage}[t]{#1}{\sffamily\bfseries\scriptsize\textcolor{TintaSuave}{\MakeUppercase{#2}}}\par\vspace{4.4mm}{\color{Tinta!55}\rule{\linewidth}{0.5pt}}\end{minipage}}
+\newcommand{\huecolinea}[2][\linewidth]{%
+  \begin{minipage}[t]{#1}{\sffamily\bfseries\scriptsize\textcolor{TintaSuave}{\MakeUppercase{#2}}}\par\vspace{4.2mm}{\color{Tinta!55}\rule{\linewidth}{0.5pt}}\par\vspace{4.2mm}{\color{Tinta!55}\rule{\linewidth}{0.5pt}}\end{minipage}}
+\newcommand{\casilla}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.7pt}\raisebox{-0.5mm}{\framebox[3.6mm]{\rule{0pt}{3.6mm}}}}}
+\newcommand{\casillas}[1]{\foreach \i in {1,...,#1} {\casilla\hspace{1.6mm}}}
+\newcommand{\fichahead}[3]{% título, subtítulo, derecha
+  \noindent\begin{tikzpicture}
+    \node[anchor=north west,inner sep=0pt,text width=0.70\linewidth,align=left] at (0,0)
+      {{\displayfont\fontsize{26}{27}\selectfont\textcolor{Tinta}{#1}}\par\vspace{0.5mm}{\comicfont\large\textcolor{Oxido}{#2}}};
+    \node[anchor=north east,fill=Mostaza,draw=Tinta,line width=1.2pt,inner sep=2mm,rotate=2,font=\displayfont\small,text=Tinta,align=center] at (\linewidth,-1mm) {#3};
+  \end{tikzpicture}\par\vspace{1mm}{\color{Tinta}\rule{\linewidth}{1.6pt}}\par\vspace{2mm}}
+\newcommand{\fichastrip}[1]{\par\vspace{1.8mm}\noindent\colorbox{Tinta}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\displayfont\small\addfontfeature{LetterSpace=4}\textcolor{Mostaza}{\MakeUppercase{#1}}}}\par\vspace{1.4mm}}
+\newcommand{\atributo}[3]{% nombre, ayuda, color
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=#3,left=2mm,right=2mm,top=1mm,bottom=1mm,halign=center]
+    {\displayfont\large\addfontfeature{LetterSpace=3}\textcolor{Tinta}{\MakeUppercase{#1}}}\par
+    {\sffamily\scriptsize\textcolor{TintaSuave}{#2}}\par\vspace{1mm}
+    \tikz[baseline=-1mm]{\draw[Tinta,line width=1pt,fill=white] (0,0) circle (4.2mm);}
+  \end{tcolorbox}}
+\newcommand{\atributodado}[4]{% nombre, ayuda, color, dado
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=#3,left=2mm,right=2mm,top=1mm,bottom=1mm,halign=center]
+    {\displayfont\large\addfontfeature{LetterSpace=3}\textcolor{Tinta}{\MakeUppercase{#1}}}\par
+    {\sffamily\scriptsize\textcolor{TintaSuave}{#2}}\par\vspace{1mm}
+    \tikz[baseline=-1mm]{\draw[Tinta,line width=1pt,fill=white] (0,0) circle (4.2mm) node[font=\displayfont\Large] {#4};}
+  \end{tcolorbox}}
+\endinput
