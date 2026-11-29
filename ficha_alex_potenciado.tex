@@ -1,111 +1,65 @@
 \documentclass[10pt,a4paper,oneside]{book}
-
-\usepackage{kob_sestao}
-\geometry{a4paper,top=12mm,bottom=12mm,left=13mm,right=13mm,headheight=0pt}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-
-\definecolor{Paper}{HTML}{FAF8F2}
-\definecolor{InkSoft}{HTML}{4B5358}
-\definecolor{Line}{HTML}{B9C1C4}
-\definecolor{GreenPale}{HTML}{E2F5F0}
-\definecolor{RustPale}{HTML}{F7E9E2}
-\definecolor{BluePale}{HTML}{E5F2F6}
-
-\newcommand{\field}[2][\linewidth]{%
-  \begin{minipage}[t]{#1}
-  \textcolor{InkSoft}{\terminalfont\scriptsize\MakeUppercase{#2}}\par
-  \vspace{1.5mm}\textcolor{Line}{\rule{\linewidth}{0.45pt}}
-  \end{minipage}}
-
-\newcommand{\strip}[1]{%
-  \vspace{1.5mm}\noindent
-  \colorbox{EterAlien}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-    \textcolor{white}{\industrialfont\bfseries\small\MakeUppercase{#1}}}}\par
-  \vspace{1.5mm}}
-
+\usepackage[imprimir]{kob_sestao}
+\geometry{a4paper,top=11mm,bottom=10mm,left=13mm,right=13mm,headheight=0pt,headsep=0pt,footskip=0pt}
+\graphicspath{{./images/}}
 \begin{document}
-\pagecolor{Paper}
+\KOBsheetmode
+\fichahead{ALEX ETXEBARRIA}{Sestao 1992 · Ficha de Personaje Potenciado (Kids on Bikes)}{EL NIÑO\\QUE VOLVIÓ}
 
-\noindent
-\begin{minipage}[c]{0.70\linewidth}
-  {\industrialfont\bfseries\fontsize{24}{25}\selectfont\color{CarbonSestao}ALEX ETXEBARRIA}\par
-  \vspace{1mm}
-  {\industrialfont\bfseries\small\color{EterAlien}SESTAO 1992 \textcolor{OxidoSestao}{//} FICHA DE PERSONAJE POTENCIADO (KIDS ON BIKES)}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.26\linewidth}
-  \raggedleft
-  {\terminalfont\scriptsize\color{InkSoft}SUJETO 01 // B\&W}\par
-  {\industrialfont\bfseries\large\color{EterAlien}CANALIZADOR DE ÉTER}
-\end{minipage}
-
-\vspace{2mm}
-\textcolor{EterAlien}{\rule{\linewidth}{1.4pt}}
-\vspace{2mm}
-
-\begin{minipage}[t]{0.48\linewidth}
-  \textbf{\industrialfont\normalsize ESTADO FÍSICO Y MEMORIA:}\par
-  {\small Edad aparente: 11 años. Piel pálida, mirada distante, halo verde esmeralda en el iris. Desaparecido en 1989; fugado de B\&W tras provocar el incendio en los laboratorios.}
+\noindent\begin{minipage}[t]{0.50\linewidth}
+  {\displayfont\large\textcolor{Acero}{ESTADO}}\par\vspace{1mm}
+  {\sffamily\small \textbf{11 años} (desapareció con 8, en octubre de 1989). Descalzo, bata de paciente bajo un chubasquero roto, ojos verdes que no son de este mundo, un cristal pequeño al cuello.\par\vspace{1mm}
+  \textbf{Quiere:} ver a su ama (pero no así), un bocadillo de chorizo, su walkman.\par
+  \textbf{Teme:} que lo conecten otra vez. Dormirse y no despertar.\par
+  \textbf{Recuerda:} voces antes que caras.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-  \textbf{\industrialfont\normalsize RESERVA COLECTIVA DE FICHAS DE ADVERSIDAD:}\par
-  \vspace{1mm}
-  {\scriptsize Colocad aquí las fichas de adversidad que los jugadores decidan invertir para activar las habilidades de Alex.}\par
-  \vspace{2mm}
-  \large $\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square\quad\square$
+\begin{minipage}[t]{0.46\linewidth}
+  {\displayfont\large\textcolor{Eter}{RESERVA DE ALEX (máx. 12)}}\par\vspace{1mm}
+  {\sffamily\scriptsize Para dar fichas a la Reserva, di algo a Alex en voz de tu personaje.}\par\vspace{1.5mm}
+  \Large\casillas{6}\par\vspace{1mm}\casillas{6}\par\vspace{1mm}
+  {\sffamily\scriptsize Quien da fichas con una frase sincera recibe 1 ficha propia (máx. 6).}
 \end{minipage}
 
-\strip{Los Cuatro Aspectos Compartidos (Repartid uno a cada jugador de la mesa)}
-
-\vspace{1mm}
-\noindent
-\begin{tabularx}{\linewidth}{X X}
-  \colorbox{GreenPale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-    \textcolor{EterAlien}{\industrialfont\bfseries\small 1. EL GUARDIÁN DE LOS RECUERDOS}\par
-    \vspace{1mm}\terminalfont\scriptsize Jugador asignado:\par
-    \vspace{1mm}{\small Decide cuándo Alex recuerda un momento clave de su infancia antes de 1989 o un trauma vivido con el Dr. Kessler.}
-  }} &
-  \colorbox{RustPale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-    \textcolor{OxidoSestao}{\industrialfont\bfseries\small 2. LA BRÚJULA EMOCIONAL}\par
-    \vspace{1mm}\terminalfont\scriptsize Jugador asignado:\par
-    \vspace{1mm}{\small Expresa el miedo de Alex ante los adultos, su apego a sus amigos y sus cambios bruscos de humor.}
-  }}
+\fichastrip{Los cuatro aspectos · uno por jugador (con 3 jugadores, uno lleva dos)}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{2mm}}X@{}}
+\begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=FondoEter,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\displayfont\textcolor{Eter}{1. EL GUARDIÁN DE LOS RECUERDOS}}\par{\sffamily\scriptsize Jugador:\ \rule[-0.5mm]{40mm}{0.4pt}}\par\vspace{0.8mm}
+{\sffamily\small Decide cuándo le viene a Alex un recuerdo suelto, de antes de 1989 o de su cautiverio.}
+\end{tcolorbox} &
+\begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=BoxOxido,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\displayfont\textcolor{Oxido}{2. LA BRÚJULA EMOCIONAL}}\par{\sffamily\scriptsize Jugador:\ \rule[-0.5mm]{40mm}{0.4pt}}\par\vspace{0.8mm}
+{\sffamily\small Expresa el miedo, el apego y el humor de Alex ante cada persona.}
+\end{tcolorbox}\\[1mm]
+\begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=BoxAcero,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\displayfont\textcolor{Acero}{3. EL CANALIZADOR DEL ÉTER}}\par{\sffamily\scriptsize Jugador:\ \rule[-0.5mm]{40mm}{0.4pt}}\par\vspace{0.8mm}
+{\sffamily\small Describe estática, zumbidos, frío y objetos que flotan. Activa los poderes.}
+\end{tcolorbox} &
+\begin{tcolorbox}[enhanced,sharp corners,boxrule=1pt,colframe=Tinta,colback=FondoEter,left=2mm,right=2mm,top=1mm,bottom=1mm]
+{\displayfont\textcolor{Eter}{4. EL PROTECTOR DEL GRUPO}}\par{\sffamily\scriptsize Jugador:\ \rule[-0.5mm]{40mm}{0.4pt}}\par\vspace{0.8mm}
+{\sffamily\small Decide cómo reacciona Alex por instinto cuando alguien corre peligro.}
+\end{tcolorbox}
 \end{tabularx}
 
-\vspace{2mm}
-\noindent
-\begin{tabularx}{\linewidth}{X X}
-  \colorbox{BluePale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-    \textcolor{AceroNervion}{\industrialfont\bfseries\small 3. EL CANALIZADOR DEL ÉTER}\par
-    \vspace{1mm}\terminalfont\scriptsize Jugador asignado:\par
-    \vspace{1mm}{\small Describe los fenómenos físicos cuando Alex se altera: farolas que parpadean, estática en el pelo, aire helado.}
-  }} &
-  \colorbox{GreenPale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-    \textcolor{EterAlien}{\industrialfont\bfseries\small 4. EL PROTECTOR DEL GRUPO}\par
-    \vspace{1mm}\terminalfont\scriptsize Jugador asignado:\par
-    \vspace{1mm}{\small Decide cómo reacciona Alex instintivamente cuando un amigo corre peligro inminente de ser herido o capturado.}
-  }}
-\end{tabularx}
-
-\strip{Catálogo de Poderes del Éter y Coste en Fichas}
-
-\vspace{1mm}
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Telequinesis menor (Coste: 1 Ficha):} Mover objetos a distancia, atrancar puertas, arrojar piedras con fuerza de proyectil o desarmar a un guardia.
-  \item \textbf{Visión de energía (Coste: 1 Ficha):} Ver corrientes de Éter a través de muros de hormigón, detectar cámaras de B\&W o percibir mentiras.
-  \item \textbf{Escudo de resonancia (Coste: 2 Fichas):} Desviar balas, frenar un vehículo en marcha o amortiguar caídas de gran altura para el grupo.
-  \item \textbf{Distorsión temporal (Coste: 3 Fichas):} Detener momentáneamente el tiempo durante 5 segundos para huir de una trampa mortal.
+\fichastrip{Poderes del Éter y su coste en fichas de la Reserva}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Telequinesis menor (1 ficha).} Mover objetos de hasta 10~kg, atrancar una puerta, arrebatar una porra.
+  \item \textbf{Visión de energía (1 ficha).} Ver el rastro verde del Éter a través de muros, detectar cables y cámaras, saber por dónde pasó alguien.
+  \item \textbf{Escudo de resonancia (2 fichas).} Frenar una furgoneta, desviar un golpe, amortiguar una caída del grupo.
+  \item \textbf{Distorsión temporal (3 fichas).} Congelar unos segundos para escapar de una emboscada.
 \end{itemize}
 
-\strip{Tirada de Estrés Psíquico (Lanza 1d6 tras cada uso de poder)}
-
-\vspace{1mm}
-\begin{tabularx}{\linewidth}{l X}
-  \textbf{Resultado 1--2:} & \textbf{Éxito controlado:} Fatiga leve, ligero sangrado nasal o mareo pasajero.\\
-  \textbf{Resultado 3--5:} & \textbf{Fuga de Éter:} Las luces estallan, las radios emiten pitidos y las patrullas de B\&W detectan la posición.\\
-  \textbf{Resultado 6:}    & \textbf{Sobrecarga cósmica:} Alex levita inconsciente en un torbellino de energía y queda desmayado 10 minutos.\\
+\fichastrip{Estrés: tira 1d6 con poderes de 2+ fichas (o si el Director lo pide)}
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{1--3} & \textbf{Zumbido.} Mareo, un hilo de sangre en la nariz. Nada más.\\[0.8mm]
+\textbf{4--5} & \textbf{Fuga de Éter.} Luces que estallan, radios que silban. \textbf{El Reloj de Kessler avanza 1.}\\[0.8mm]
+\textbf{6} & \textbf{Sobrecarga.} Alex se desmaya y levita en una tormenta que tira a todos al suelo. Hay que protegerlo hasta que despierte.\\
 \end{tabularx}
 
+\fichastrip{Alex decide}
+{\sffamily\small Alex no es un objeto. Si le piden algo que lo asusta, puede decir que no: si todos los aspectos se niegan, el poder no funciona. Cuando el Coro lo llame (Escenas 5, 7 y 8), los aspectos responden en voz de Alex.\par}
+
+\fichastrip{Preguntas para interpretar a Alex}
+\huecolinea{¿Qué le dice Alex a cada personaje al verlo?}\par\vspace{1mm}
+\huecolinea{¿Qué es lo primero que pide cuando está a salvo?}\par\vspace{1mm}
+\huecolinea{¿Qué canción oye cuando el Coro canta?}
 \end{document}
