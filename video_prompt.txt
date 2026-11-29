@@ -21,7 +21,7 @@ Voz en off (Voz de adolescente vasco, nostálgica pero inquieta):
 ESCENA 2: LOS RECREATIVOS Y EL CARTEL DE BÚSQUEDA (0:20 - 0:40)
 ========================================================================
 Prompt visual:
-Fast handheld camera gliding through the rainy Gran Vía of Sestao at dusk. Neon reflections from the window of 'Txetxu Arcade': teenagers playing Street Fighter II cabinets and wooden foosball tables in a haze of cigarette smoke. Camera suddenly pans and focuses in extreme close-up onto an old, rain-soaked missing child poster peeling off a cast-iron streetlight: 'DESAPARECIDO: Alex Etxebarria, 11 años. Visto por última vez en las minas de La Arboleda'. Red ink bleeding in the rain.
+Fast handheld camera gliding through the rainy Gran Vía of Sestao at dusk. Neon reflections from the window of 'Txetxu Arcade': teenagers playing Street Fighter II cabinets and wooden foosball tables in a haze of cigarette smoke. Camera suddenly pans and focuses in extreme close-up onto an old, rain-soaked missing child poster peeling off a cast-iron streetlight: 'DESAPARECIDO: Alex Etxebarria, 8 años. Visto por última vez en las minas de La Arboleda. Octubre de 1989'. Red ink bleeding in the rain.
 
 Efectos de sonido:
 El sonido metálico de monedas de 25 pesetas cayendo en el monedero, música chiptune de 16 bits lejana, el chasquido del play de un walkman Sony y el ruido de estática analógica.
@@ -33,7 +33,7 @@ Voz en off:
 ESCENA 3: LA EXPLOSIÓN EN BABCOCK & WILCOX (0:40 - 0:55)
 ========================================================================
 Prompt visual:
-A sudden violent electrical blast in emerald-green lightning illuminating the barbed-wire fences of the Babcock & Wilcox nuclear and industrial compound. A shockwave blows through wet poplar trees. Smoke and green plasma fire billow into the twilight sky. Fire trucks, police cars and orange Protection Civil vehicles rush through the security gates with flashing blue and amber sirens. In the background, an imposing tall scientist in an immaculate white lab coat and dark trench coat (Dr. Kessler) watches the burning facility with cold fury.
+A sudden violent electrical blast in emerald-green lightning illuminating the barbed-wire fences of the Babcock & Wilcox nuclear and industrial compound. A shockwave blows through wet poplar trees. Smoke and green plasma fire billow into the twilight sky. Fire trucks, police cars and orange Protección Civil vehicles rush through the security gates with flashing blue and amber sirens. In the background, an imposing tall scientist in an immaculate white lab coat and dark trench coat (Dr. Kessler) watches the burning facility with cold fury.
 
 Efectos de sonido:
 Explosión sorda de energía electromagnética en alta frecuencia, zumbido de transformador eléctrico rompiéndose, cristales estallando y sirenas estridentes de bomberos.
