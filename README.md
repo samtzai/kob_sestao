@@ -36,6 +36,14 @@ sudo apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommen
 ```
 La opción `\usepackage[imprimir]{kob_sestao}` quita el fondo de papel para imprimir en casa.
 
+## Atrezzo imprimible
+`atrezzo.pdf` (13 páginas A4, 3 apaisadas) reúne 12 piezas para imprimir y recortar: cartel de Alex, tarjetas de secreto, tarjeta magnética, pegatina, billetes y vales, mapa de 1992, Reloj de Kessler, Reserva de Alex y Fichas de Adversidad, informe de 1974, plano de la nave fósil, hoja del eclipse, cuaderno naranja, carta del ERE, dibujos de la papelera y croquis del túnel. La primera página indica al Director cuándo se entrega cada una.
+
+```bash
+make atrezzo   # HTML + CSS -> PDF con Google Chrome sin cabeza (Python 3, Pillow y NumPy)
+```
+El código está en `atrezzo/paginas/*.py` (una página por archivo), `atrezzo/atrezzo.css` y `atrezzo/build_atrezzo.py`; `atrezzo/prepare_assets.py` regenera las texturas y la foto de Alex. Las fuentes tipográficas extra van en `atrezzo/fonts/`.
+
 ## Estructura
 ```text
 main.tex · jugadores.tex            libros

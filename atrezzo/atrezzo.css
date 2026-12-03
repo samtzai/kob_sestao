@@ -1,0 +1,42 @@
+/* Atrezzo imprimible · Entre barcos y acero · Sestao 1992 */
+@font-face{font-family:"Special Elite";src:url(../fonts/SpecialElite-Regular.ttf)}
+@font-face{font-family:"Caveat";src:url(../fonts/Caveat-SemiBold.ttf)}
+@font-face{font-family:"Anton";src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:"Bangers";src:url(../fonts/Bangers-Regular.ttf)}
+@font-face{font-family:"Alegreya";src:url(../fonts/Alegreya-Regular.ttf)}
+@font-face{font-family:"Alegreya";font-style:italic;src:url(../fonts/Alegreya-Italic.ttf)}
+@font-face{font-family:"Alegreya";font-weight:bold;src:url(../fonts/Alegreya-Bold.ttf)}
+@font-face{font-family:"Alegreya Sans";src:url(../fonts/AlegreyaSans-Regular.ttf)}
+@font-face{font-family:"Alegreya Sans";font-weight:bold;src:url(../fonts/AlegreyaSans-Bold.ttf)}
+@font-face{font-family:"Alegreya Sans";font-style:italic;src:url(../fonts/AlegreyaSans-Italic.ttf)}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(../fonts/AlegreyaSans-Medium.ttf)}
+@font-face{font-family:"Permanent Marker";src:url(fonts/PermanentMarker-Regular.ttf)}
+@font-face{font-family:"Courier Prime";src:url(fonts/CourierPrime-Regular.ttf)}
+@font-face{font-family:"Courier Prime";font-weight:bold;src:url(fonts/CourierPrime-Bold.ttf)}
+@font-face{font-family:"Press Start 2P";src:url(fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:"Kalam";src:url(fonts/Kalam-Regular.ttf)}
+@font-face{font-family:"Kalam";font-weight:bold;src:url(fonts/Kalam-Bold.ttf)}
+@font-face{font-family:"Gochi Hand";src:url(fonts/GochiHand-Regular.ttf)}
+@font-face{font-family:"Archivo Black";src:url(fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:"Archivo Narrow";src:url(fonts/ArchivoNarrow-VariableFont_wght.ttf);font-weight:400 700}
+
+:root{--papel:#F4EBD6;--papelosc:#E6D8B6;--tinta:#1F1B18;--oxido:#B3441A;--acero:#2C586F;
+  --mostaza:#E9B33A;--eter:#1E9E7C;--ria:#6E8B8E;--suave:#5A524B;--boli:#1d3f9e;--naranja:#F07A1A}
+@page{size:A4;margin:0}
+@page land{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Alegreya Sans",sans-serif;color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:#fff}
+.page.land{page:land;width:297mm;height:210mm}
+.page:last-child{break-after:auto}
+.dirnote{position:absolute;left:8mm;right:8mm;bottom:3.2mm;font:7pt "Alegreya Sans";color:#8a8079;display:flex;justify-content:space-between;letter-spacing:.02em}
+.dirnote b{color:var(--oxido)}
+.cut{position:absolute;outline:.25mm dashed #8d8d8d;outline-offset:1.6mm}
+.cut::before{content:"✂";font-family:"DejaVu Sans";position:absolute;top:-4.6mm;right:3mm;font-size:9pt;color:#777;background:#fff;padding:0 .6mm;line-height:1;z-index:5}
+.cut.noscis::before{display:none}
+.abs{position:absolute}
+.hand{font-family:"Kalam",cursive}
+.marker{font-family:"Permanent Marker",cursive}
+.type{font-family:"Special Elite","Courier Prime",monospace}
+.mono{font-family:"Courier Prime",monospace}
