@@ -9,10 +9,23 @@ License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 
 
 | 📖 Libro completo | 🧒 Solo para jugadores | 📋 Ficha | ⚡ Ficha de Alex |
 | :---: | :---: | :---: | :---: |
-| [![Libro](images/cover_preview.png)](main.pdf) | [Hoja de mesa sin spoilers](jugadores.pdf) | [![Ficha](images/ficha_preview.png)](ficha_personaje.pdf) | [![Ficha de Alex](images/ficha_alex_preview.png)](ficha_alex_potenciado.pdf) |
-| [`main.pdf`](main.pdf) (A5) | [`jugadores.pdf`](jugadores.pdf) | [`ficha_personaje.pdf`](ficha_personaje.pdf) | [`ficha_alex_potenciado.pdf`](ficha_alex_potenciado.pdf) |
+| [![Libro](images/cover_preview.png)](https://github.com/samtzai/kob_sestao/raw/main/main.pdf) | [Hoja de mesa sin spoilers](https://github.com/samtzai/kob_sestao/raw/main/jugadores.pdf) | [![Ficha](images/ficha_preview.png)](https://github.com/samtzai/kob_sestao/raw/main/ficha_personaje.pdf) | [![Ficha de Alex](images/ficha_alex_preview.png)](https://github.com/samtzai/kob_sestao/raw/main/ficha_alex_potenciado.pdf) |
+| [`main.pdf`](https://github.com/samtzai/kob_sestao/raw/main/main.pdf) (A5) | [`jugadores.pdf`](https://github.com/samtzai/kob_sestao/raw/main/jugadores.pdf) | [`ficha_personaje.pdf`](https://github.com/samtzai/kob_sestao/raw/main/ficha_personaje.pdf) | [`ficha_alex_potenciado.pdf`](https://github.com/samtzai/kob_sestao/raw/main/ficha_alex_potenciado.pdf) |
 
-Además: [`pregenerados.pdf`](pregenerados.pdf) (6 fichas A4 ya rellenas, cada una con su secreto).
+Además: [`pregenerados.pdf`](https://github.com/samtzai/kob_sestao/raw/main/pregenerados.pdf) (6 fichas A4 ya rellenas, cada una con su secreto).
+
+## Descargas
+
+Enlaces de **descarga directa** de los PDF compilados (rama `main`):
+
+| Documento | Contenido | Descarga |
+| :--- | :--- | :--- |
+| Libro completo | Edición del Director, A5 | [**main.pdf**](https://github.com/samtzai/kob_sestao/raw/main/main.pdf) (67 pp., 37,1 MiB) |
+| Solo para jugadores | Hoja de mesa sin spoilers, A5 | [**jugadores.pdf**](https://github.com/samtzai/kob_sestao/raw/main/jugadores.pdf) (23 pp., 18,0 MiB) |
+| Atrezzo imprimible | 12 piezas recortables, A4 (3 apaisadas) | [**atrezzo.pdf**](https://github.com/samtzai/kob_sestao/raw/main/atrezzo.pdf) (13 pp., 8,6 MiB) |
+| Pregenerados | 6 fichas A4 ya rellenas, cada una con su secreto | [**pregenerados.pdf**](https://github.com/samtzai/kob_sestao/raw/main/pregenerados.pdf) (6 pp., 6,3 MiB) |
+| Ficha en blanco | Hoja de personaje, A4 | [**ficha_personaje.pdf**](https://github.com/samtzai/kob_sestao/raw/main/ficha_personaje.pdf) (1 p.) |
+| Ficha de Alex | Personaje potenciado, A4 | [**ficha_alex_potenciado.pdf**](https://github.com/samtzai/kob_sestao/raw/main/ficha_alex_potenciado.pdf) (1 p., 1,2 MiB) |
 
 ## La historia en una frase
 En octubre de 1989 Alex Etxebarria, con ocho años, desapareció en las galerías de La Arboleda. Tres años después vuelve a aparecer, con once, la noche de un incendio en Babcock & Wilcox, y con algo en su cuerpo que no es de este mundo. Los chavales tienen hasta el **miércoles 9 de diciembre**, noche del eclipse total de Luna, para decidir qué hacer con él.
@@ -37,7 +50,7 @@ sudo apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommen
 La opción `\usepackage[imprimir]{kob_sestao}` quita el fondo de papel para imprimir en casa.
 
 ## Atrezzo imprimible
-`atrezzo.pdf` (13 páginas A4, 3 apaisadas) reúne 12 piezas para imprimir y recortar: cartel de Alex, tarjetas de secreto, tarjeta magnética, pegatina, billetes y vales, mapa de 1992, Reloj de Kessler, Reserva de Alex y Fichas de Adversidad, informe de 1974, plano de la nave fósil, hoja del eclipse, cuaderno naranja, carta del ERE, dibujos de la papelera y croquis del túnel. La primera página indica al Director cuándo se entrega cada una.
+[`atrezzo.pdf`](https://github.com/samtzai/kob_sestao/raw/main/atrezzo.pdf) (13 páginas A4, 3 apaisadas, 8,6 MiB) reúne 12 piezas para imprimir y recortar: cartel de Alex, tarjetas de secreto, tarjeta magnética, pegatina, billetes y vales, mapa de 1992, Reloj de Kessler, Reserva de Alex y Fichas de Adversidad, informe de 1974, plano de la nave fósil, hoja del eclipse, cuaderno naranja, carta del ERE, dibujos de la papelera y croquis del túnel. La primera página indica al Director cuándo se entrega cada una.
 
 ```bash
 make atrezzo   # HTML + CSS -> PDF con Google Chrome sin cabeza (Python 3, Pillow y NumPy)
